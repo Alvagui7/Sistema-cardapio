@@ -6,7 +6,11 @@ import 'server-only'
  * browser's own origin is used instead.
  */
 export function getProductionUrl(): string | null {
-  const domain = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  if (process.env.NODE_ENV !== 'production' || !domain) return null
-  return `https://${domain}`
+  if (process.env.NODE_ENV !== 'production') return null
+
+  const siteUrl = process.env.SITE_URL?.trim().replace(/\/+$/, '')
+  if (siteUrl) return siteUrl
+
+  const vercelDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  return vercelDomain ? `https://${vercelDomain}` : null
 }
