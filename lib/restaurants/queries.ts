@@ -5,6 +5,7 @@ import { cache } from 'react'
 
 import { db } from '@/lib/db'
 import { restaurants } from '@/lib/db/schema'
+import { hasPublishedMenu } from '@/menus/registry'
 
 import { isValidSlug } from './slug'
 import type { PublicRestaurant, Restaurant } from './types'
@@ -21,7 +22,9 @@ export async function listRestaurants(): Promise<Restaurant[]> {
     })
     .from(restaurants)
 
-  return rows.sort((a, b) => a.name.localeCompare(b.name, 'pt-BR', { sensitivity: 'base' }))
+  return rows
+    .map((row) => ({ ...row, hasMenu: hasPublishedMenu(row.slug) }))
+    .sort((a, b) => a.name.localeCompare(b.name, 'pt-BR', { sensitivity: 'base' }))
 }
 
 export const getPublicRestaurant = cache(

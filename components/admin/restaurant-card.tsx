@@ -6,6 +6,7 @@ import { toast } from 'sonner'
 
 import { setRestaurantActive } from '@/app/admin/actions'
 import { RestaurantMonogram } from '@/components/restaurant-monogram'
+import { Badge } from '@/components/ui/badge'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import { Switch } from '@/components/ui/switch'
@@ -72,6 +73,9 @@ export function RestaurantCard({ restaurant, baseUrl, onEdit, onShowQrCode }: Re
             {restaurant.name}
           </h2>
           <p className="truncate font-mono text-sm text-muted-foreground">{menuPath}</p>
+          <Badge variant={restaurant.hasMenu ? 'secondary' : 'outline'} className="mt-1">
+            {restaurant.hasMenu ? 'Cardápio publicado' : 'Cardápio em preparação'}
+          </Badge>
         </div>
         <div className="flex shrink-0 items-center gap-2">
           <span aria-hidden="true" className="text-xs font-medium text-muted-foreground">

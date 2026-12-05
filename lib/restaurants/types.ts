@@ -5,6 +5,7 @@ export type Restaurant = {
   description: string | null
   brandColor: string
   isActive: boolean
+  hasMenu: boolean
 }
 
-export type PublicRestaurant = Omit<Restaurant, 'id'>
+export type PublicRestaurant = Omit<Restaurant, 'id' | 'hasMenu'>
